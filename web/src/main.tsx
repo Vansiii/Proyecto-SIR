@@ -1,3 +1,4 @@
+import { MotionConfig } from 'motion/react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
 import './styles.css'
@@ -6,7 +7,13 @@ import { useSim } from './store/sim'
 // Solo desarrollo: ?day=40 abre la simulación en ese día (para inspeccionar el pico).
 if (import.meta.env.DEV) {
   const d = Number(new URLSearchParams(location.search).get('day'))
+  const q = new URLSearchParams(location.search)
+  if (q.get('method') === 'euler') useSim.getState().setModel({ method: 'euler', h: Number(q.get('h') ?? 1) })
   if (d > 0) useSim.setState({ playhead: d })
 }
 
-createRoot(document.getElementById('root')!).render(<App />)
+createRoot(document.getElementById('root')!).render(
+  <MotionConfig reducedMotion="user">
+    <App />
+  </MotionConfig>,
+)

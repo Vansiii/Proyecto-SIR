@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { simulate } from '../solver/solver'
-import type { SirParams, SirSeries } from '../solver/types'
+import type { Method, SirParams, SirSeries } from '../solver/types'
 import { paramsFor } from '../scenarios'
 
 export const BASE: SirParams = {
@@ -12,6 +12,9 @@ export interface Model {
   gamma: number
   /** fracción vacunada al inicio */
   p: number
+  method: Method
+  /** paso de integración, en días */
+  h: number
 }
 
 interface SimState {
@@ -37,7 +40,7 @@ interface SimState {
 }
 
 export const useSim = create<SimState>((set, get) => ({
-  model: { beta: BASE.beta, gamma: BASE.gamma, p: 0 },
+  model: { beta: BASE.beta, gamma: BASE.gamma, p: 0, method: BASE.method, h: BASE.h },
   params: BASE,
   series: simulate(BASE),
   playhead: 0,

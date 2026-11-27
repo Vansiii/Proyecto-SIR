@@ -22,6 +22,9 @@ export function Verification() {
           </li>
         ))}
       </ul>
+      {params.method === 'euler' && checks.some((c) => !c.ok) && (
+        <p className="hint">Con Euler y este paso el error numérico se acumula y las identidades dejan de cumplirse: es el error del método, no del modelo. Con RK4 y h = 0,1 todo da ✓.</p>
+      )}
     </section>
   )
 }

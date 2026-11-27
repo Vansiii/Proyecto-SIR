@@ -1,4 +1,4 @@
-import type { SirParams } from '../solver/types'
+import type { Method, SirParams } from '../solver/types'
 
 /** Escenario = datos puros. p = fracción vacunada al inicio. */
 export interface Scenario {
@@ -23,9 +23,11 @@ export const SCENARIOS: readonly Scenario[] = [
 ]
 
 /** Parámetros del solver (N=1000, I0=1, RK4 h=0,1, 160 días) con fracción p vacunada: S0=999(1−p), R0=999p. */
-export function paramsFor(s: Pick<Scenario, 'beta' | 'gamma' | 'p'>): SirParams {
+export function paramsFor(
+  s: Pick<Scenario, 'beta' | 'gamma' | 'p'> & { method?: Method; h?: number },
+): SirParams {
   return {
     N: 1000, S0: 999 * (1 - s.p), I0: 1, R0: 999 * s.p,
-    beta: s.beta, gamma: s.gamma, h: 0.1, days: 160, method: 'rk4',
+    beta: s.beta, gamma: s.gamma, h: s.h ?? 0.1, days: 160, method: s.method ?? 'rk4',
   }
 }

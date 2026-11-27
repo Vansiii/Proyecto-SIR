@@ -1,11 +1,11 @@
 import { useEffect } from 'react'
-import { Curves } from './stage/Curves'
 import { Hud } from './stage/Hud'
 import { Stage } from './stage/Stage'
 import { useSim } from './store/sim'
 import { Meter } from './ui/Meter'
 import { ModelControls } from './ui/ModelControls'
 import { Verification } from './ui/Verification'
+import { ViewTabs } from './ui/ViewTabs'
 
 function Controls() {
   const playing = useSim((s) => s.playing)
@@ -57,9 +57,7 @@ export function App() {
           <Hud />
         </section>
         <div className="side">
-          <section className="panel" aria-label="Curvas">
-            <Curves />
-          </section>
+          <ViewTabs />
           <section className="panel side-info" aria-label="Parámetros">
             <ModelControls />
             <Meter />

@@ -39,8 +39,9 @@ describe('escenarios vs golden', () => {
     const { m, total: tot } = run(id)
     if (day === null) expect(m.peakDay).toBeNull()
     else expect(Math.abs(m.peakDay! - day)).toBeLessThanOrEqual(1)
-    // ±1 solo en maxI: celda p=40 % del informe (72) vs 71,47 del solver (ver tarea 01, L-hallazgo C)
-    expect(Math.abs(m.peakI - maxI)).toBeLessThanOrEqual(1)
+    // ±1 solo en la celda p=40 % del informe (72) vs 71,47 del solver (tarea 01, hallazgo C); el resto exacto
+    if (id === 'vac-40') expect(Math.abs(m.peakI - maxI)).toBeLessThanOrEqual(1)
+    else expect(Math.round(m.peakI)).toBe(maxI)
     expect(Math.round(tot)).toBe(total)
     expect(Math.round(m.Re * 10) / 10).toBe(re)
   })
