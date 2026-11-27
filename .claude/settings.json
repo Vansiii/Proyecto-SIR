@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --prefix web run typecheck)",
+      "Bash(npm --prefix web run lint)",
+      "Bash(npm --prefix web run test:*)",
+      "Bash(npm --prefix web test:*)",
+      "Bash(npm --prefix web run build)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./web/.env)",
+      "Read(./web/.env.*)",
+      "Edit(./docs/GOLDEN.md)",
+      "Edit(./docs/Proyecto_Feria_Ecuaciones_SIR.docx.md)"
+    ]
+  }
+}
