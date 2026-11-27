@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { simulate } from '../solver/solver'
 import type { Method, SirParams, SirSeries } from '../solver/types'
+import { CAPACITY } from '../challenge/score'
 import { paramsFor } from '../scenarios'
 
 export const BASE: SirParams = {
@@ -17,7 +18,14 @@ export interface Model {
   h: number
 }
 
+export type Mode = 'explore' | 'challenge'
+
 interface SimState {
+  mode: Mode
+  /** capacidad hospitalaria (solo en modo reto) */
+  capacity: number | null
+  /** Cambia de modo y deja la simulación en el escenario base, detenida en el día 0. */
+  setMode: (m: Mode) => void
   /** valores de los controles (β, γ, p); params se deriva de ellos */
   model: Model
   params: SirParams
@@ -40,6 +48,13 @@ interface SimState {
 }
 
 export const useSim = create<SimState>((set, get) => ({
+  mode: 'explore',
+  capacity: null,
+  setMode: (mode) => {
+    const model = { beta: BASE.beta, gamma: BASE.gamma, p: 0, method: BASE.method, h: BASE.h }
+    const params = paramsFor(model)
+    set({ mode, capacity: mode === 'challenge' ? CAPACITY : null, model, params, series: simulate(params), playhead: 0, playing: false })
+  },
   model: { beta: BASE.beta, gamma: BASE.gamma, p: 0, method: BASE.method, h: BASE.h },
   params: BASE,
   series: simulate(BASE),

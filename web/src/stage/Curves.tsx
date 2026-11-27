@@ -18,6 +18,7 @@ export const Curves = memo(function Curves() {
     let dpr = 1
     let dirty = true
     let drawnSeries: unknown = null
+    let drawnCap: number | null = null
     const resize = () => {
       const r = cv.getBoundingClientRect()
       dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -47,9 +48,12 @@ export const Curves = memo(function Curves() {
         flashAt = -1
       }
       if (!reduce && peak.day !== null && lastPlayhead < peak.day && playhead >= peak.day) flashAt = now
-      const animating = flashAt >= 0 && now - flashAt < 1100
+      const cap = useSim.getState().capacity
+      const over = cap !== null && series.I[dayIndex(series, playhead)]! > cap
+      const animating = (flashAt >= 0 && now - flashAt < 1100) || over
       // Solo redibuja si cambió algo (pausa = cero trabajo, deja el hilo libre para Pixi).
-      if (!dirty && !animating && playhead === lastPlayhead && series === drawnSeries) return
+      if (!dirty && !animating && playhead === lastPlayhead && series === drawnSeries && cap === drawnCap) return
+      drawnCap = cap
       dirty = false
       drawnSeries = series
       lastPlayhead = playhead
@@ -80,6 +84,20 @@ export const Curves = memo(function Curves() {
       for (let d = 0; d <= params.days; d += step) ctx.fillText(String(d), X(d), h - PAD.b + 18)
       ctx.fillText('días', w - PAD.r - 12, h - 6)
 
+      if (cap !== null) {
+        const pulse = over && !reduce ? 0.55 + 0.45 * Math.sin(now / 90) : 0.7
+        ctx.strokeStyle = over ? `rgba(255,59,92,${pulse})` : 'rgba(255,200,80,0.75)'
+        ctx.lineWidth = over ? 2.5 : 1.5
+        ctx.setLineDash([8, 5])
+        ctx.beginPath()
+        ctx.moveTo(PAD.l, Y(cap))
+        ctx.lineTo(w - PAD.r, Y(cap))
+        ctx.stroke()
+        ctx.setLineDash([])
+        ctx.textAlign = 'right'
+        ctx.fillStyle = over ? '#ff8a9e' : '#ffd37a'
+        ctx.fillText(`Capacidad hospitalaria: ${cap}`, w - PAD.r - 4, Y(cap) - 6)
+      }
       const idx = dayIndex(series, playhead)
       const stride = Math.max(1, Math.floor(idx / 500))
       const path = (arr: Float64Array) => {

@@ -9,6 +9,10 @@ if (import.meta.env.DEV) {
   const d = Number(new URLSearchParams(location.search).get('day'))
   const q = new URLSearchParams(location.search)
   if (q.get('method') === 'euler') useSim.getState().setModel({ method: 'euler', h: Number(q.get('h') ?? 1) })
+  if (q.get('mode') === 'challenge') {
+    useSim.getState().setMode('challenge')
+    if (q.has('p')) useSim.getState().setModel({ beta: 0.3 * (1 - Number(q.get('c') ?? 0)), p: Number(q.get('p')) })
+  }
   if (d > 0) useSim.setState({ playhead: d })
 }
 

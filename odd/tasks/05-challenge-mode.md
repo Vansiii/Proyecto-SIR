@@ -1,6 +1,6 @@
 # 05-challenge-mode
 
-Estado: abierto (recortable) · Runner: `npm --prefix web test` (Vitest) · Estrategia de entrega: un commit por unidad · Estimación: ~450 líneas · Depende de: 01, 02, 03
+Estado: en verificación · Runner: `npm --prefix web test` (Vitest) · Estrategia de entrega: un commit por unidad · Estimación: ~450 líneas · Depende de: 01, 02, 03
 
 ## Specs
 S1. Modo "Eres el ministro de Salud": línea de capacidad hospitalaria (por defecto 150 infectados simultáneos sobre N=1000; configurable en `scenarios`). Meta: que `max I(t)` no la supere.
@@ -12,16 +12,19 @@ S5. Texto honesto: indica que es un escenario hipotético y que reducir contacto
 S6. Reutiliza `simulate`/`metrics`; no duplica matemática.
 
 ## Tasks
-- [ ] T1 · S3,S6 · inline · commit: —
+- [x] T1 · S3,S6 · inline · commit: —
       Risk: high(contratos) — `score` puro, test primero
-- [ ] T2 · S1,S2 · inline · commit: —
+- [x] T2 · S1,S2 · inline · commit: —
       Risk: low
-- [ ] T3 · S4 · inline · commit: —
+- [x] T3 · S4 · inline · commit: —
       Risk: low
-- [ ] T4 · S5 · inline · commit: —
+- [x] T4 · S5 · inline · commit: —
       Risk: low
 - [ ] T5 · S1–S6 · verifier · commit: —
       Risk: high(contratos)
 
 ## Log
 L1. Petición original (literal): "Si, también escribe las tasks y lo que sea necesario para desarrollar un proyecto extraordinario"
+L2. 2026-11-26 · T1 test-first (`challenge/score.test.ts`): RED (módulo inexistente) → GREEN 76/76. `score` puro: base falla con pico 301 (GOLDEN), p=70 % pasa, c=0,5 equivale a ℛ₀=1,5 y pasa, regla exacta ≤ capacidad. Reutiliza `simulate`/`paramsFor`; sin matemática duplicada (S6). `lev` se acepta por contrato aunque la serie ya lo contiene.
+L3. Store: `mode` y `capacity`; `setMode` deja el base detenido en día 0. Curves dibuja la línea de capacidad, pulsa en rojo mientras I la supera (solo entonces redibuja cada frame). Palancas bloqueadas al lanzar; resultado animado con «Reintentar». Texto hipotético y de abstracción incluido (S5). Evidencia visual: p=0 día 47 → línea roja pulsando con pico 301; p=70 % → «¡Sistema de salud a salvo!», máx. 1, total 8.
+L4. DEV-only: `?mode=challenge&p=&c=` para inspección. T5 verificador pendiente junto con 04/06.
