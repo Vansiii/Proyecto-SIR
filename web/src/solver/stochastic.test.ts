@@ -27,9 +27,10 @@ describe('modo estocástico', () => {
     expect([s.S[0], s.I[0], s.R[0]]).toEqual([999, 1, 0])
   })
   // Tolerancias documentadas (300 corridas, I0=1, ℛ₀=3):
-  // · extinción temprana ≈ 1/ℛ₀ = 1/3 (teoría de procesos de ramificación), ±0,08;
+  // · extinción temprana: para esta cadena discreta (h=1) el punto fijo del proceso de ramificación da ≈0,285
+  //   (no 1/ℛ₀=1/3, que es el límite continuo); 3000 corridas medidas por el verificador: 0,275. Tolerancia ±0,07;
   // · en los brotes mayores el total final ≈ determinista (941), ±5 %.
-  it('extinción ≈ 1/ℛ₀ y brotes mayores cerca del modelo determinista', () => {
+  it('extinción ≈ 0,28 y brotes mayores cerca del modelo determinista', () => {
     const det = simulate({ ...base, method: 'rk4', h: 0.1, days: 1000 })
     const detTotal = det.R[det.R.length - 1]!
     let ext = 0
@@ -41,7 +42,7 @@ describe('modo estocástico', () => {
       if (total < 50) ext++
       else majors.push(total)
     }
-    expect(Math.abs(ext / RUNS - 1 / 3)).toBeLessThan(0.08)
+    expect(Math.abs(ext / RUNS - 0.28)).toBeLessThan(0.07)
     const mean = majors.reduce((a, b) => a + b, 0) / majors.length
     expect(Math.abs(mean - detTotal) / detTotal).toBeLessThan(0.05)
   })

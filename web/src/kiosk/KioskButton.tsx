@@ -26,6 +26,7 @@ export function KioskButton({ auto }: { auto: boolean }) {
       steps: CYCLE.length,
       apply: (i) => {
         const { beta, gamma, p } = CYCLE[i]!
+        if (useSim.getState().mode !== 'explore') useSim.getState().setMode('explore')
         useSim.getState().setModel({ beta, gamma, p, method: 'rk4', h: 0.1 })
       },
       isDone: () => {

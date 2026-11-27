@@ -5,6 +5,9 @@ import type { SirParams, SirSeries } from '../solver/types'
 export const CAPACITY = 150
 /** Máxima reducción de contactos que el jugador puede lograr. */
 export const MAX_CONTACT_CUT = 0.6
+/** β del escenario base y reducción de contactos equivalente a un β dado. */
+export const BASE_BETA = 0.3
+export const cutFromBeta = (beta: number) => 1 - beta / BASE_BETA
 
 export interface Levers {
   /** cobertura de vacunación */
@@ -23,7 +26,7 @@ export interface Score {
 
 /** Parámetros del reto: escenario base con β reducido por contactos y fracción vacunada p. */
 export function challengeParams({ p, c }: Levers): SirParams {
-  return paramsFor({ beta: 0.3 * (1 - c), gamma: 0.1, p })
+  return paramsFor({ beta: BASE_BETA * (1 - c), gamma: 0.1, p })
 }
 
 /** Resultado puro: se gana si el pico de infectados no supera la capacidad. */

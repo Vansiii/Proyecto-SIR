@@ -49,7 +49,7 @@ export const Curves = memo(function Curves() {
       }
       if (!reduce && peak.day !== null && lastPlayhead < peak.day && playhead >= peak.day) flashAt = now
       const cap = useSim.getState().capacity
-      const over = cap !== null && series.I[dayIndex(series, playhead)]! > cap
+      const over = cap !== null && useSim.getState().playing && series.I[dayIndex(series, playhead)]! > cap
       const animating = (flashAt >= 0 && now - flashAt < 1100) || over
       // Solo redibuja si cambió algo (pausa = cero trabajo, deja el hilo libre para Pixi).
       if (!dirty && !animating && playhead === lastPlayhead && series === drawnSeries && cap === drawnCap) return

@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useMemo, useState } from 'react'
 import { AnimatedNumber } from '../ui/AnimatedNumber'
 import { useSim } from '../store/sim'
-import { CAPACITY, MAX_CONTACT_CUT, challengeParams, score } from './score'
+import { CAPACITY, MAX_CONTACT_CUT, challengeParams, cutFromBeta, score } from './score'
 
 const int = (v: number) => String(Math.round(v))
 const pct = (v: number) => `${Math.round(v * 100)} %`
@@ -53,7 +53,7 @@ export function ChallengeResult() {
   const model = useSim((s) => s.model)
   const capacity = useSim((s) => s.capacity) ?? CAPACITY
   const r = useMemo(
-    () => score(series, capacity, { p: model.p, c: 1 - model.beta / 0.3 }),
+    () => score(series, capacity, { p: model.p, c: cutFromBeta(model.beta) }),
     [series, capacity, model],
   )
   return (

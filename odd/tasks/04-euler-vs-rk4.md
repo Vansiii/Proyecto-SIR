@@ -1,6 +1,6 @@
 # 04-euler-vs-rk4
 
-Estado: en verificación · Runner: `npm --prefix web test` (Vitest) · Estrategia de entrega: un commit por unidad · Estimación: ~350 líneas · Depende de: 01, 03
+Estado: verificado (verificador independiente); pendiente solo lo que requiere GPU · Runner: `npm --prefix web test` (Vitest) · Estrategia de entrega: un commit por unidad · Estimación: ~350 líneas · Depende de: 01, 03
 
 ## Specs
 S1. Selector de método (Euler / RK4) y de paso h (0,05–2 días). El stage y las curvas usan el método elegido.
@@ -18,7 +18,7 @@ S4. Resumen didáctico (1–2 frases) que explique por qué RK4 es más preciso 
       Risk: high(datos) — debe coincidir con la Tabla 4
 - [x] T4 · S4 · inline · commit: —
       Risk: low
-- [ ] T5 · S1–S3 · verifier · commit: —
+- [x] T5 · S1–S3 · verifier · commit: —
       Risk: high(datos)
 
 ## Log
@@ -28,3 +28,4 @@ L3. `model` del store gana `method` y `h`; `paramsFor` los acepta (por defecto r
 L4. Decisión: el panel de verificación usa el método elegido; con Euler h=1 marca ✗ en pico y tamaño final y lo explica en pantalla («error del método, no del modelo»), porque ocultarlo sería deshonesto y es didáctico. S4 cita solo h vs h⁴ del informe (§2.1.7), sin cifras inventadas.
 L5. Hallazgos del verificador de la tarea 03 aplicados: tolerancia ±1 de maxI solo en la celda p=40 %; `MotionConfig reducedMotion="user"`. Quedan: duplicación de ℛₑ en Stage, simulate por evento del slider (medir en la laptop).
 L6. DEV-only: `?view=compare|steps` y `?method=euler&h=1` para inspección. T5 (verificador independiente) pendiente, se lanza junto con 05/06.
+L7. Verificador independiente: S1–S4 PASS; h=2 y h=0,05 revisados por razonamiento (índices sin desbordar), sin test dedicado.

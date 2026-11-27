@@ -21,7 +21,7 @@ S8. Portada/créditos con integrantes, facultad, docente y aviso de valores hipo
       Risk: low
 - [ ] T4 · S5 · verifier · commit: —
       Risk: high(concurrencia) — medición en hardware real
-- [ ] T5 · S6 · verifier · commit: —
+- [x] T5 · S6 · verifier · commit: —
       Risk: high(entrega) — build offline
 - [ ] T6 · S7 · inline · commit: —
       Risk: high(entrega) — publicación; requiere autorización del usuario (push/despliegue)
@@ -35,3 +35,4 @@ L5. T3: créditos con `<dialog>` nativo (integrantes y docente de la portada del
 L6. T4 (S5) **sin cerrar**: `?fps` muestra fps actual/mínimo/medio y nivel de degradación (también en producción). En este entorno, render por software: 30 fps medio, nivel 2 (no representativo). Falta la medición en la laptop de la feria.
 L7. T5 (S6): `build` y `build:offline` en verde; `preview` solo pide recursos del mismo origen (9 recursos, 1 origen); el `index.html` único funciona desde `file://` (41 días en HUD, 2 canvas, β=0,3). No hay fuentes ni CDN remotos.
 L8. T6 (S7) **pendiente de autorización**: no se publicó nada. `scripts/pack-offline.ps1` genera `Simulador-SIR-offline.zip` (≈290 kB). Falta decidir hosting (el repo es privado; GitHub Pages en privado exige plan de pago) y el QR con la URL final.
+L9. Verificador independiente (T1–T3, T5): PASS en código; no concluyentes: pantalla completa y reanudación del kiosco en navegador real, contraste AA, teclado, preview sin red. Corregido: con el kiosco activo, `apply` fuerza modo Explorar (antes podía mezclarse con el Reto).
