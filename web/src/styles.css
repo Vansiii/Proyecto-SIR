@@ -269,3 +269,17 @@ input[type=range]{width:100%;accent-color:var(--i);cursor:pointer}
 .result p{margin:0;color:var(--muted)}
 .result strong{color:var(--text)}
 .result button{justify-self:center;margin-top:6px}
+
+/* ---- tarea 06: intro, kiosco, créditos ---- */
+.intro{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;text-align:center;padding:32px;background:radial-gradient(900px 600px at 50% 40%,#16224a 0%,#060a14 70%);cursor:pointer}
+.intro-beat{max-width:760px}
+.intro-kicker{margin:0 0 14px;font-size:clamp(28px,5vw,58px);font-weight:700;letter-spacing:-.02em;background:linear-gradient(90deg,#fff,#ffb3c0 60%,#ff3b5c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro-text{margin:0;font-size:clamp(17px,2.2vw,26px);color:var(--text);line-height:1.4}
+.intro-skip{position:absolute;bottom:26px;margin:0;font-size:13px;color:var(--muted)}
+.credits{max-width:560px;border:1px solid var(--line);border-radius:18px;background:#0e1630;color:var(--text);padding:22px 26px}
+.credits::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
+.credits h2{margin:0 0 8px;font-size:20px}
+.credits p{margin:6px 0;color:var(--muted);font-size:14px}
+.credits ul{margin:12px 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px}
+.credits li span{color:var(--muted);margin-left:6px}
+.fps{position:absolute;left:12px;bottom:10px;font:12px ui-monospace,Consolas,monospace;color:#ffd37a;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:8px;z-index:4}

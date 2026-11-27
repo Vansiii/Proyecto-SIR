@@ -5,6 +5,7 @@ import { dayIndex, useSim } from '../store/sim'
 import { DOTS, I_, R_, S_, assignStates, makeOrder } from './assignStates'
 import { COLORS, mix } from './palette'
 
+const SHOW_FPS = new URLSearchParams(location.search).has('fps') // medición en el stand: ?fps
 const RINGS = 60
 const SCALE = { [S_]: 1, [I_]: 1.45, [R_]: 0.8 } as const
 const TINT = { [S_]: COLORS.S, [I_]: COLORS.I, [R_]: COLORS.R } as const
@@ -101,6 +102,14 @@ function build(app: Application): () => void {
   let fpsT = 0
   let fpsFrames = 0
   let warm = 2 // s de calentamiento antes de medir
+  let fpsMin = Infinity
+  let fpsSum = 0
+  let fpsN = 0
+  const overlay = SHOW_FPS ? document.createElement('div') : null
+  if (overlay) {
+    overlay.className = 'fps'
+    app.canvas.parentElement?.appendChild(overlay)
+  }
   let flashLife = 1
   let cached: { series: unknown; maxI: number; peakIdx: number } = { series: null, maxI: 1, peakIdx: -1 }
 
@@ -182,17 +191,24 @@ function build(app: Application): () => void {
       fpsT = 0
       fpsFrames = 0
       if (warm > 0) warm -= 1
-      else if (fps < 45 && level < 2) {
+      else {
+        fpsMin = Math.min(fpsMin, fps)
+        fpsSum += fps
+        fpsN++
+      }
+      if (warm <= 0 && fps < 45 && level < 2) {
         level++
         ringLayer.visible = level === 0
         if (level === 2) app.renderer.resolution = 1
       }
-      if (import.meta.env.DEV) window.__sirStats = { fps, level }
+      if (import.meta.env.DEV || SHOW_FPS) window.__sirStats = { fps, level }
+      if (overlay && fpsN) overlay.textContent = `fps ${fps.toFixed(0)} · mín ${fpsMin.toFixed(0)} · medio ${(fpsSum / fpsN).toFixed(0)} · nivel ${level} · ${fpsN} s`
     }
   }
   app.ticker.add(tick)
 
   return () => {
+    overlay?.remove()
     app.ticker.remove(tick)
     app.renderer.off('resize', layout)
     // Texturas primero (el renderer aún vive); la app después, sin tocar texturas ya destruidas.
