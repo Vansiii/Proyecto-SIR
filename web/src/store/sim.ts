@@ -1,12 +1,22 @@
 import { create } from 'zustand'
 import { simulate } from '../solver/solver'
 import type { SirParams, SirSeries } from '../solver/types'
+import { paramsFor } from '../scenarios'
 
 export const BASE: SirParams = {
   N: 1000, S0: 999, I0: 1, R0: 0, beta: 0.3, gamma: 0.1, h: 0.1, days: 160, method: 'rk4',
 }
 
+export interface Model {
+  beta: number
+  gamma: number
+  /** fracción vacunada al inicio */
+  p: number
+}
+
 interface SimState {
+  /** valores de los controles (β, γ, p); params se deriva de ellos */
+  model: Model
   params: SirParams
   series: SirSeries
   /** día simulado actual (fraccional) */
@@ -16,6 +26,8 @@ interface SimState {
   speed: number
   /** Recalcula la serie y reinicia el playhead (en pausa). */
   setParams: (p: Partial<SirParams>) => void
+  /** Cambia β/γ/p, recalcula y reproduce desde el día 0. */
+  setModel: (m: Partial<Model>) => void
   play: () => void
   pause: () => void
   reset: () => void
@@ -25,6 +37,7 @@ interface SimState {
 }
 
 export const useSim = create<SimState>((set, get) => ({
+  model: { beta: BASE.beta, gamma: BASE.gamma, p: 0 },
   params: BASE,
   series: simulate(BASE),
   playhead: 0,
@@ -33,6 +46,11 @@ export const useSim = create<SimState>((set, get) => ({
   setParams: (p) => {
     const params = { ...get().params, ...p }
     set({ params, series: simulate(params), playhead: 0, playing: false })
+  },
+  setModel: (m) => {
+    const model = { ...get().model, ...m }
+    const params = paramsFor(model)
+    set({ model, params, series: simulate(params), playhead: 0, playing: true })
   },
   play: () => set((s) => ({ playing: true, playhead: s.playhead >= s.params.days ? 0 : s.playhead })),
   pause: () => set({ playing: false }),

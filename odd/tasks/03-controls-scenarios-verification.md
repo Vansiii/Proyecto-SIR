@@ -1,6 +1,6 @@
 # 03-controls-scenarios-verification
 
-Estado: abierto · Runner: `npm --prefix web test` (Vitest) · Estrategia de entrega: un commit por unidad · Estimación: ~600 líneas · Depende de: 01, 02
+Estado: en verificación · Runner: `npm --prefix web test` (Vitest) · Estrategia de entrega: un commit por unidad · Estimación: ~600 líneas · Depende de: 01, 02
 
 ## Specs
 S1. Sliders de β (0,05–0,80), γ (0,05–0,50) y vacunación p (0–100 %), con resorte (Motion) y valor numérico animado. Cambiar uno recalcula la simulación vía el store.
@@ -13,16 +13,21 @@ S5. Los valores mostrados salen del solver; ninguno escrito a mano en componente
 S6. Texto en español, accesible: controles con etiqueta, foco visible, contraste AA, operables con teclado.
 
 ## Tasks
-- [ ] T1 · S3,S5 · inline · commit: —
+- [x] T1 · S3,S5 · inline · commit: —
       Risk: high(datos) — escenarios vs golden, test primero
-- [ ] T2 · S1,S6 · inline · commit: —
+- [x] T2 · S1,S6 · inline · commit: —
       Risk: low
-- [ ] T3 · S2 · inline · commit: —
+- [x] T3 · S2 · inline · commit: —
       Risk: low
-- [ ] T4 · S4,S5 · inline · commit: —
+- [x] T4 · S4,S5 · inline · commit: —
       Risk: high(datos) — números mostrados al jurado
 - [ ] T5 · S1–S6 · verifier · commit: —
       Risk: high(datos)
 
 ## Log
 L1. Petición original (literal): "Si, también escribe las tasks y lo que sea necesario para desarrollar un proyecto extraordinario"
+L2. 2026-11-26 · T1 test-first: RED observado (módulos `scenarios` y `ui/verify` inexistentes) → GREEN 62/62. Los 10 escenarios cruzan con Tablas 6 y 7 (totales a 1000 días; ±1 solo en maxI de p=40 %, hallazgo C de la tarea 01 sigue abierto).
+L3. Sin dependencias nuevas (Motion ya estaba instalada). `verify()` usa un horizonte de 1000 días propio, porque el tamaño final exige que el brote termine; comprueba conservación (<1e-6), S en el pico vs N/ℛ₀ (<0,5 % de N; «sin pico» → no aplica) y la ecuación del tamaño final (<0,01). Sarampión y los 9 escenarios restantes dan ✓.
+L4. `store.model {β,γ,p}` es la fuente de los controles; `setModel` recalcula y reproduce desde el día 0. ℛₑ<1 vuelve el brillo de la escena verde-frío (Stage).
+L5. Evidencia visual (Edge headless, día 60): sliders, 10 chips, medidor ℛₑ 3,00 con umbral 66,7 %, verificación 3 ✓ (S pico 331,992 · 333,333; −2,822 · −2,822). Grep S5 de 301/941/332 en ui/stage/App: vacío.
+L6. **Regresión propia hallada en la captura**: el commit 3ca1ba0 dejó `Curves` sin montar (`dirty` usado en `resize()` antes de declararse). Corregido en esta tarea; lección: toda corrección de render se verifica en navegador, no solo con gates.

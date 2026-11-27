@@ -158,7 +158,8 @@ function build(app: Application): () => void {
     }
 
     const iFrac = series.I[idx]! / cached.maxI
-    glow.tint = mix(COLORS.S, COLORS.I, iFrac)
+    const cold = (params.beta / params.gamma) * (params.S0 / params.N) < 1 // ℛₑ<1: tono frío-verde
+    glow.tint = mix(cold ? COLORS.R : COLORS.S, COLORS.I, iFrac)
     glow.alpha = reduce ? 0.3 : (0.1 + 0.5 * iFrac) * (1 + 0.06 * Math.sin(time * 3))
 
     if (forward && !reduce && cached.peakIdx > 0 && prevIdx < cached.peakIdx && idx >= cached.peakIdx) flashLife = 0

@@ -16,6 +16,8 @@ export const Curves = memo(function Curves() {
     let w = 0
     let h = 0
     let dpr = 1
+    let dirty = true
+    let drawnSeries: unknown = null
     const resize = () => {
       const r = cv.getBoundingClientRect()
       dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -33,8 +35,6 @@ export const Curves = memo(function Curves() {
     let peak: { day: number | null; I: number } = { day: null, I: 0 }
     let lastPlayhead = 0
     let flashAt = -1
-    let dirty = true
-    let drawnSeries: unknown = null
 
     const draw = (now: number) => {
       raf = requestAnimationFrame(draw)

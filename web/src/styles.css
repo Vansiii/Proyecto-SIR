@@ -201,3 +201,33 @@ button:not(.ghost) {
     transition: none !important;
   }
 }
+
+/* ---- tarea 03: controles, medidor, verificación ---- */
+.side{min-height:0;display:grid;grid-template-rows:minmax(160px,1fr) auto;gap:14px}
+.side>.panel:first-child{position:relative}
+.side-info{padding:14px 16px;display:grid;gap:12px;overflow:auto}
+.model{display:grid;gap:8px}
+.slider label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.slider label .num{color:var(--text)}
+input[type=range]{width:100%;accent-color:var(--i);cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:4px 10px;font-size:12px;border-radius:999px}
+.chip.on{background:rgba(255,59,92,.22);border-color:var(--i)}
+.meter-nums{display:flex;gap:18px;font-size:13px;color:var(--muted)}
+.meter-nums strong{color:var(--text);font-size:18px}
+.meter-nums .ok strong{color:var(--r)}
+.meter-nums .hot strong{color:#ff7a8f}
+.track{position:relative;height:10px;margin:8px 0 6px;border-radius:6px;background:rgba(255,255,255,.08)}
+.bar{height:100%;border-radius:6px}
+.bar.ok{background:linear-gradient(90deg,#1f9d6b,var(--r))}
+.bar.hot{background:linear-gradient(90deg,#ff8a3d,var(--i))}
+.tick{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff}
+.hint{margin:0;font-size:12.5px;color:var(--muted)}
+.verif h2{margin:0 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.verif ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.verif li{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:8px;font-size:12.5px}
+.verif .lbl{color:var(--muted)}
+.badge{text-align:center;font-weight:700;border-radius:50%;width:20px;height:20px;line-height:20px}
+.badge.ok{background:rgba(57,224,143,.2);color:var(--r)}
+.badge.bad{background:rgba(255,59,92,.25);color:#ff8a9e}
+.badge.na{background:rgba(255,255,255,.08);color:var(--muted)}
