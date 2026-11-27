@@ -79,7 +79,7 @@ function build(app: Application): () => void {
   const layout = () => {
     cx = app.screen.width / 2
     cy = app.screen.height / 2
-    A = Math.min(app.screen.width, app.screen.height) * 0.46
+    A = Math.min(app.screen.width, app.screen.height) * 0.43 // deja aire para la leyenda y el narrador
     dotScale = (A * 0.017) / 8
     for (let i = 0; i < DOTS; i++) {
       const rad = A * Math.sqrt((i + 0.5) / DOTS) // girasol: reparto uniforme en el disco

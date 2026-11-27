@@ -26,21 +26,50 @@ export function Intro({ onDone }: { onDone: () => void }) {
   }, [onDone])
   const b = BEATS[i]!
   return (
-    <motion.div className="intro" role="dialog" aria-label="Introducción" exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
+    <motion.div
+      className="intro"
+      role="dialog"
+      aria-label="Introducción"
+      exit={{ opacity: 0, scale: 1.04, filter: 'blur(8px)' }}
+      transition={{ duration: 0.5 }}
+    >
+      <div className="intro-orb" aria-hidden="true" />
       <AnimatePresence mode="wait">
-        <motion.div
-          key={i}
-          className="intro-beat"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -16 }}
-          transition={{ duration: 0.5 }}
-        >
-          <p className="intro-kicker">{b.kicker}</p>
-          <p className="intro-text">{b.text}</p>
+        <motion.div key={i} className="intro-beat" exit={{ opacity: 0, y: -16, filter: 'blur(6px)' }} transition={{ duration: 0.35 }}>
+          <motion.p
+            className="intro-kicker"
+            initial={{ opacity: 0, y: 24, letterSpacing: '0.12em' }}
+            animate={{ opacity: 1, y: 0, letterSpacing: '-0.02em' }}
+            transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
+          >
+            {b.kicker}
+          </motion.p>
+          <p className="intro-text">
+            {b.text.split(' ').map((w, k) => (
+              <motion.span
+                key={k}
+                initial={{ opacity: 0, y: 10, filter: 'blur(6px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                transition={{ delay: 0.25 + k * 0.035, duration: 0.4 }}
+              >
+                {w}{' '}
+              </motion.span>
+            ))}
+          </p>
         </motion.div>
       </AnimatePresence>
-      <p className="intro-skip">Toca o pulsa una tecla para saltar</p>
+      <div className="intro-progress" aria-hidden="true">
+        {BEATS.map((beat, k) => (
+          <span key={k}>
+            <motion.i
+              initial={false}
+              animate={{ scaleX: k < i ? 1 : k === i ? [0, 1] : 0 }}
+              transition={k === i ? { duration: beat.ms / 1000, ease: 'linear' } : { duration: 0 }}
+            />
+          </span>
+        ))}
+      </div>
+      <p className="intro-skip">Toca la pantalla o pulsa una tecla para empezar</p>
     </motion.div>
   )
 }

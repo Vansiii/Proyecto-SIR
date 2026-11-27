@@ -1,62 +1,42 @@
-import { AnimatePresence } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { useCallback, useEffect, useState } from 'react'
 import { KioskButton } from './kiosk/KioskButton'
 import { ChallengePanel, ChallengeResult } from './challenge/Challenge'
 import { Hud } from './stage/Hud'
 import { Stage } from './stage/Stage'
 import { useSim } from './store/sim'
+import type { Mode } from './store/sim'
 import { Credits } from './ui/Credits'
+import { Help } from './ui/Help'
 import { Intro } from './ui/Intro'
 import { Meter } from './ui/Meter'
 import { ModelControls } from './ui/ModelControls'
+import { Segmented } from './ui/Segmented'
+import { Story } from './ui/Story'
+import { Transport } from './ui/Transport'
 import { Verification } from './ui/Verification'
 import { ViewTabs } from './ui/ViewTabs'
 
-function Controls() {
-  const playing = useSim((s) => s.playing)
-  const speed = useSim((s) => s.speed)
-  const { play, pause, reset, setSpeed } = useSim.getState()
-  return (
-    <div className="controls">
-      <button type="button" onClick={playing ? pause : play}>
-        {playing ? 'Pausa' : 'Reproducir'}
-      </button>
-      <button
-        type="button"
-        className="ghost"
-        onClick={() => {
-          reset()
-          play()
-        }}
-      >
-        Reiniciar
-      </button>
-      <label>
-        Velocidad
-        <select value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
-          <option value={4}>Lenta</option>
-          <option value={8}>Normal</option>
-          <option value={20}>Rápida</option>
-        </select>
-      </label>
-    </div>
-  )
-}
+const MODES = [
+  { id: 'explore', label: 'Explorar', title: 'Mueve los parámetros y observa' },
+  { id: 'challenge', label: 'Reto: ministro de Salud', title: 'Evita que los hospitales se desborden' },
+] as const
 
 function ModeSwitch() {
   const mode = useSim((s) => s.mode)
-  const set = useSim.getState().setMode
-  return (
-    <div className="modes" role="group" aria-label="Modo">
-      <button type="button" className={`ghost tab${mode === 'explore' ? ' on' : ''}`} aria-pressed={mode === 'explore'} onClick={() => mode !== 'explore' && (set('explore'), useSim.getState().play())}>
-        Explorar
-      </button>
-      <button type="button" className={`ghost tab${mode === 'challenge' ? ' on' : ''}`} aria-pressed={mode === 'challenge'} onClick={() => mode !== 'challenge' && set('challenge')}>
-        Reto
-      </button>
-    </div>
-  )
+  const onChange = (m: Mode) => {
+    useSim.getState().setMode(m)
+    if (m === 'explore') useSim.getState().play()
+  }
+  return <Segmented id="mode" label="Modo" value={mode} options={MODES} onChange={onChange} />
 }
+
+/** Entrada escalonada de los bloques al terminar la intro. */
+const rise = (show: boolean, k: number) => ({
+  initial: { opacity: 0, y: 18 },
+  animate: show ? { opacity: 1, y: 0 } : undefined,
+  transition: { delay: 0.08 * k, type: 'spring' as const, stiffness: 220, damping: 26 },
+})
 
 export function App() {
   const mode = useSim((s) => s.mode)
@@ -71,45 +51,66 @@ export function App() {
     }, 600)
     return () => clearTimeout(t)
   }, [intro, wantKiosk])
+  const show = !intro
   return (
     <div className="app">
       <AnimatePresence>{intro && <Intro onDone={endIntro} />}</AnimatePresence>
-      <header>
-        <p className="eyebrow">Ecuaciones diferenciales · Modelo SIR</p>
-        <h1>Propagación de epidemias</h1>
+      <motion.header {...rise(show, 0)}>
+        <div className="brand">
+          <p className="eyebrow">Ecuaciones diferenciales · Modelo SIR</p>
+          <h1>Propagación de epidemias</h1>
+        </div>
         <ModeSwitch />
-      </header>
+      </motion.header>
       <main>
-        <section className="panel" aria-label="Población">
-          <Stage />
-          <Hud />
-          <ChallengeResult />
-        </section>
+        <motion.section className="panel stage-panel" aria-label="Población" {...rise(show, 1)}>
+          <div className="stage-area">
+            <Stage />
+            <Hud />
+            <Story />
+            <ChallengeResult />
+          </div>
+          <Transport interactive={mode === 'explore'} />
+        </motion.section>
         <div className="side">
-          <ViewTabs />
-          <section className="panel side-info" aria-label="Parámetros">
-            {mode === 'explore' ? (
-              <>
-                <ModelControls />
-                <Meter />
-                <Verification />
-              </>
-            ) : (
-              <ChallengePanel />
-            )}
-          </section>
+          <motion.div className="side-top" {...rise(show, 2)}>
+            <ViewTabs />
+          </motion.div>
+          <motion.section className="panel side-info" aria-label={mode === 'explore' ? 'Parámetros' : 'Reto'} {...rise(show, 3)}>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={mode}
+                className="side-body"
+                initial={{ opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -24 }}
+                transition={{ duration: 0.25 }}
+              >
+                {mode === 'explore' ? (
+                  <>
+                    <ModelControls />
+                    <Meter />
+                    <Verification />
+                  </>
+                ) : (
+                  <ChallengePanel />
+                )}
+              </motion.div>
+            </AnimatePresence>
+          </motion.section>
         </div>
       </main>
-      <footer>
+      <motion.footer {...rise(show, 4)}>
         <div className="controls">
-          {mode === 'explore' ? <Controls /> : null}
+          <Help autoOpen={show && !wantKiosk} />
           <KioskButton auto={wantKiosk && !intro} />
           <Credits />
         </div>
         <p className="notice">
+          <span className="notice-dot" aria-hidden="true" />
           1 punto = 1/1000 de la población · Valores hipotéticos con fines académicos; no predicen un brote real.
         </p>
-      </footer>
+      </motion.footer>
     </div>
   )
 }

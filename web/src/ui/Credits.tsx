@@ -15,7 +15,7 @@ export function Credits() {
       <button type="button" className="ghost" onClick={() => ref.current?.showModal()}>
         Créditos
       </button>
-      <dialog ref={ref} className="credits" aria-labelledby="credits-title" onClick={(e) => e.target === ref.current && ref.current.close()}>
+      <dialog ref={ref} className="sheet credits" aria-labelledby="credits-title" onClick={(e) => e.target === ref.current && ref.current.close()}>
         <h2 id="credits-title">Propagación de epidemias mediante el modelo SIR</h2>
         <p>Universidad Autónoma Gabriel René Moreno · Facultad de Ciencias de la Computación y Telecomunicaciones</p>
         <p>Grupo 31 · Ecuaciones Diferenciales · Área Matemáticas, categoría Intermedio · Docente: Ing. Seña Avendaño Eulogio</p>
