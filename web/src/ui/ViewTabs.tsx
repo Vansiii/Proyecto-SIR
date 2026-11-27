@@ -3,11 +3,13 @@ import { useState } from 'react'
 import { Curves } from '../stage/Curves'
 import { CompareView } from './CompareView'
 import { StepTable } from './StepTable'
+import { StochasticView } from './StochasticView'
 
 const VIEWS = [
   { id: 'curves', label: 'Curvas' },
   { id: 'compare', label: 'Euler vs RK4' },
   { id: 'steps', label: 'Paso a paso' },
+  { id: 'random', label: 'Estocástico' },
 ] as const
 type View = (typeof VIEWS)[number]['id']
 
@@ -42,6 +44,7 @@ export function ViewTabs() {
             </>
           )}
           {view === 'steps' && <StepTable />}
+          {view === 'random' && <StochasticView />}
         </motion.div>
       </AnimatePresence>
     </section>

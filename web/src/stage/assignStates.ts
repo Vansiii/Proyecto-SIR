@@ -1,3 +1,4 @@
+import { rng } from '../solver/rng'
 import type { SirSeries } from '../solver/types'
 
 /** Número de puntos en pantalla: cada uno representa 1/1000 de la población. */
@@ -5,18 +6,6 @@ export const DOTS = 1000
 export const S_ = 0
 export const I_ = 1
 export const R_ = 2
-
-/** mulberry32: PRNG determinista de 32 bits. */
-function rng(seed: number) {
-  let a = seed >>> 0
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0
-    let t = a
-    t = Math.imul(t ^ (t >>> 15), t | 1)
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
 
 /** Permutación barajada (Fisher–Yates con semilla): order[i] = rango del punto i. */
 export function makeOrder(n: number, seed: number): Uint16Array {
