@@ -3,7 +3,7 @@
 Web interactiva que simula la propagación de epidemias con el modelo SIR (EDO) para la Feria Facultativa (UAGRM, Ecuaciones Diferenciales, Grupo 31). Debe ser **matemáticamente exacta** y **visualmente extraordinaria**. Fuente de verdad matemática: `docs/Proyecto_Feria_Ecuaciones_SIR.docx.md` y `docs/GOLDEN.md`.
 
 ## Stack (decidido)
-React + Vite + TypeScript · Motion (`motion/react`) para UI · PixiJS v8 + `@pixi/react` para la simulación visual · Zustand para estado · Tailwind · Vitest como test runner. GSAP solo si una tarea lo justifica. Sin backend: sitio 100 % estático y funcional offline.
+React + Vite + TypeScript · Motion (`motion/react`) para UI · PixiJS v8 (`pixi.js` directo, sin `@pixi/react`) para la simulación visual · Zustand para estado · CSS plano (Tailwind diferido) · Vitest como test runner. GSAP solo si una tarea lo justifica. Sin backend: sitio 100 % estático y funcional offline.
 
 ## Comandos
 Todo el código está en `web/`. Ejecuta desde la raíz con `npm --prefix web run <script>` (o `cd web`). **Nunca inventes un runner ni un script**: si no existe en `web/package.json`, créalo y regístralo en el doc de la tarea.

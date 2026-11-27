@@ -194,10 +194,11 @@ function build(app: Application): () => void {
   return () => {
     app.ticker.remove(tick)
     app.renderer.off('resize', layout)
-    app.destroy(true, { children: true, texture: true })
+    // Texturas primero (el renderer aún vive); la app después, sin tocar texturas ya destruidas.
     dotTex.destroy(true)
     ringTex.destroy(true)
     glowTex.destroy(true)
+    app.destroy(true, { children: true })
   }
 }
 
@@ -223,6 +224,9 @@ export const Stage = memo(function Stage() {
         }
         el.appendChild(app.canvas)
         teardown = build(app)
+      })
+      .catch(() => {
+        if (!disposed) el.textContent = 'No se pudo iniciar los gráficos (WebGL). Pruebe otro navegador.'
       })
     return () => {
       disposed = true

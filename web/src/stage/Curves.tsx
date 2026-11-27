@@ -23,6 +23,7 @@ export const Curves = memo(function Curves() {
       h = r.height
       cv.width = Math.round(w * dpr)
       cv.height = Math.round(h * dpr)
+      dirty = true
     }
     const ro = new ResizeObserver(resize)
     ro.observe(cv)
@@ -32,6 +33,8 @@ export const Curves = memo(function Curves() {
     let peak: { day: number | null; I: number } = { day: null, I: 0 }
     let lastPlayhead = 0
     let flashAt = -1
+    let dirty = true
+    let drawnSeries: unknown = null
 
     const draw = (now: number) => {
       raf = requestAnimationFrame(draw)
@@ -44,6 +47,11 @@ export const Curves = memo(function Curves() {
         flashAt = -1
       }
       if (!reduce && peak.day !== null && lastPlayhead < peak.day && playhead >= peak.day) flashAt = now
+      const animating = flashAt >= 0 && now - flashAt < 1100
+      // Solo redibuja si cambió algo (pausa = cero trabajo, deja el hilo libre para Pixi).
+      if (!dirty && !animating && playhead === lastPlayhead && series === drawnSeries) return
+      dirty = false
+      drawnSeries = series
       lastPlayhead = playhead
 
       const iw = w - PAD.l - PAD.r
