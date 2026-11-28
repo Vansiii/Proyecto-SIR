@@ -18,7 +18,7 @@ type View = (typeof VIEWS)[number]['id']
 export function ViewTabs() {
   const [view, setView] = useState<View>(() => (import.meta.env.DEV && (new URLSearchParams(location.search).get('view') as View)) || 'curves')
   return (
-    <section className="panel viewpanel" aria-label="Resultados">
+    <section className="viewpanel" aria-label="Resultados">
       <div className="tabs">
         <Segmented id="view" label="Vista" size="sm" value={view} options={VIEWS} onChange={setView} />
         <span className="tabs-desc">{VIEWS.find((v) => v.id === view)!.title}</span>

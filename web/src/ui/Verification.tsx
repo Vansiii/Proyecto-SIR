@@ -10,7 +10,8 @@ export function Verification() {
   const checks = useMemo(() => verify(params), [params])
   return (
     <section className="verif" aria-label="Verificación matemática">
-      <h2>Verificación <span>· el modelo se comprueba a sí mismo en vivo</span></h2>
+      <h2>Verificación</h2>
+      <p className="verif-lede">El modelo se comprueba a sí mismo en cada cambio.</p>
       <ul>
         {checks.map((c) => (
           <li key={c.id}>

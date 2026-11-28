@@ -19,7 +19,7 @@ import { ViewTabs } from './ui/ViewTabs'
 
 const MODES = [
   { id: 'explore', label: 'Explorar', title: 'Mueve los parámetros y observa' },
-  { id: 'challenge', label: 'Reto: ministro de Salud', title: 'Evita que los hospitales se desborden' },
+  { id: 'challenge', label: 'Reto del ministro', title: 'Eres el ministro de Salud: evita que los hospitales se desborden' },
 ] as const
 
 function ModeSwitch() {
@@ -33,9 +33,9 @@ function ModeSwitch() {
 
 /** Entrada escalonada de los bloques al terminar la intro. */
 const rise = (show: boolean, k: number) => ({
-  initial: { opacity: 0, y: 18 },
+  initial: { opacity: 0, y: 14 },
   animate: show ? { opacity: 1, y: 0 } : undefined,
-  transition: { delay: 0.08 * k, type: 'spring' as const, stiffness: 220, damping: 26 },
+  transition: { delay: 0.35 + 0.1 * k, duration: 0.7, ease: [0.16, 1, 0.3, 1] as const },
 })
 
 export function App() {
@@ -55,28 +55,33 @@ export function App() {
   return (
     <div className="app">
       <AnimatePresence>{intro && <Intro onDone={endIntro} />}</AnimatePresence>
-      <motion.header {...rise(show, 0)}>
+      <motion.header className="masthead" {...rise(show, 0)}>
         <div className="brand">
-          <p className="eyebrow">Ecuaciones diferenciales · Modelo SIR</p>
           <h1>Propagación de epidemias</h1>
+          <p className="deck">El modelo SIR resuelto en vivo con Runge-Kutta 4</p>
         </div>
         <ModeSwitch />
+        <nav className="tools" aria-label="Ayuda y presentación">
+          <Help autoOpen={show && !wantKiosk} />
+          <KioskButton auto={wantKiosk && !intro} />
+          <Credits />
+        </nav>
       </motion.header>
       <main>
-        <motion.section className="panel stage-panel" aria-label="Población" {...rise(show, 1)}>
+        <section className="specimen" aria-label="Población">
           <div className="stage-area">
             <Stage />
-            <Hud />
             <Story />
+            <Hud />
             <ChallengeResult />
           </div>
-          <Transport interactive={mode === 'explore'} />
-        </motion.section>
-        <div className="side">
-          <motion.div className="side-top" {...rise(show, 2)}>
-            <ViewTabs />
+          <motion.div {...rise(show, 2)}>
+            <Transport interactive={mode === 'explore'} />
           </motion.div>
-          <motion.section className="panel side-info" aria-label={mode === 'explore' ? 'Parámetros' : 'Reto'} {...rise(show, 3)}>
+        </section>
+        <motion.aside className="bench" aria-label="Instrumentos" {...rise(show, 1)}>
+          <ViewTabs />
+          <section className="bench-body" aria-label={mode === 'explore' ? 'Parámetros' : 'Reto'}>
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={mode}
@@ -88,8 +93,8 @@ export function App() {
               >
                 {mode === 'explore' ? (
                   <>
-                    <ModelControls />
                     <Meter />
+                    <ModelControls />
                     <Verification />
                   </>
                 ) : (
@@ -97,20 +102,12 @@ export function App() {
                 )}
               </motion.div>
             </AnimatePresence>
-          </motion.section>
-        </div>
+          </section>
+        </motion.aside>
       </main>
-      <motion.footer {...rise(show, 4)}>
-        <div className="controls">
-          <Help autoOpen={show && !wantKiosk} />
-          <KioskButton auto={wantKiosk && !intro} />
-          <Credits />
-        </div>
-        <p className="notice">
-          <span className="notice-dot" aria-hidden="true" />
-          1 punto = 1/1000 de la población · Valores hipotéticos con fines académicos; no predicen un brote real.
-        </p>
-      </motion.footer>
+      <footer className="notice">
+        Cada punto representa 1/1000 de la población. Valores hipotéticos con fines académicos: no predicen un brote real.
+      </footer>
     </div>
   )
 }

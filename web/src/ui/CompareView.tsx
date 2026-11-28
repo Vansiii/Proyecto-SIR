@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { maxErrorI, reference } from '../solver/compare'
 import { useSim } from '../store/sim'
-import { CSS } from '../stage/palette'
+import { CSS, FONT } from '../stage/palette'
 
 const PAD = { l: 46, r: 18, t: 28, b: 30 }
 const f = (v: number) => v.toFixed(2).replace('.', ',')
@@ -32,9 +32,9 @@ export function CompareView() {
       const X = (d: number) => PAD.l + (d / params.days) * (w - PAD.l - PAD.r)
       const Y = (v: number) => h - PAD.b - (v / peak) * (h - PAD.t - PAD.b)
       ctx.clearRect(0, 0, w, h)
-      ctx.font = '11px ui-monospace, Consolas, monospace'
-      ctx.fillStyle = 'rgba(180,195,225,0.65)'
-      ctx.strokeStyle = 'rgba(140,160,200,0.14)'
+      ctx.font = `11px ${FONT.num}`
+      ctx.fillStyle = 'rgba(150,160,175,0.8)'
+      ctx.strokeStyle = 'rgba(255,255,255,0.07)'
       ctx.textAlign = 'right'
       for (let k = 0; k <= 4; k++) {
         const v = (peak * k) / 4
@@ -60,7 +60,7 @@ export function CompareView() {
       line(series.t, series.I, CSS.I, 2.5, [])
       if (!same) {
         const px = X(cmp.day)
-        ctx.strokeStyle = 'rgba(255,200,80,0.9)'
+        ctx.strokeStyle = 'rgba(255,180,61,0.9)'
         ctx.lineWidth = 1
         ctx.beginPath()
         ctx.moveTo(px, PAD.t)

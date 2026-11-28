@@ -1,7 +1,7 @@
 import { memo, useEffect, useRef } from 'react'
 import { metrics } from '../solver/metrics'
 import { dayIndex, useSim } from '../store/sim'
-import { CSS } from './palette'
+import { CSS, FONT } from './palette'
 
 const PAD = { l: 46, r: 18, t: 18, b: 34 }
 
@@ -64,15 +64,15 @@ export const Curves = memo(function Curves() {
       const Y = (v: number) => PAD.t + ih - (v / params.N) * ih
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, w, h)
-      ctx.font = '11px ui-monospace, Consolas, monospace'
+      ctx.font = `11px ${FONT.num}`
 
       // rejilla y ejes
       ctx.lineWidth = 1
-      ctx.fillStyle = 'rgba(180,195,225,0.65)'
+      ctx.fillStyle = 'rgba(150,160,175,0.8)'
       ctx.textAlign = 'right'
       for (let k = 0; k <= 4; k++) {
         const v = (params.N * k) / 4
-        ctx.strokeStyle = 'rgba(140,160,200,0.14)'
+        ctx.strokeStyle = 'rgba(255,255,255,0.07)'
         ctx.beginPath()
         ctx.moveTo(PAD.l, Y(v))
         ctx.lineTo(w - PAD.r, Y(v))
@@ -86,7 +86,7 @@ export const Curves = memo(function Curves() {
 
       if (cap !== null) {
         const pulse = over && !reduce ? 0.55 + 0.45 * Math.sin(now / 90) : 0.7
-        ctx.strokeStyle = over ? `rgba(255,59,92,${pulse})` : 'rgba(255,200,80,0.75)'
+        ctx.strokeStyle = over ? `rgba(255,51,102,${pulse})` : 'rgba(255,180,61,0.75)'
         ctx.lineWidth = over ? 2.5 : 1.5
         ctx.setLineDash([8, 5])
         ctx.beginPath()
@@ -95,7 +95,7 @@ export const Curves = memo(function Curves() {
         ctx.stroke()
         ctx.setLineDash([])
         ctx.textAlign = 'right'
-        ctx.fillStyle = over ? '#ff8a9e' : '#ffd37a'
+        ctx.fillStyle = over ? '#ff8aa6' : CSS.warn
         ctx.fillText(`Capacidad hospitalaria: ${cap}`, w - PAD.r - 4, Y(cap) - 6)
       }
       const idx = dayIndex(series, playhead)
@@ -121,8 +121,8 @@ export const Curves = memo(function Curves() {
       ctx.lineTo(X(0), Y(0))
       ctx.closePath()
       const grad = ctx.createLinearGradient(0, PAD.t, 0, PAD.t + ih)
-      grad.addColorStop(0, 'rgba(255,59,92,0.35)')
-      grad.addColorStop(1, 'rgba(255,59,92,0)')
+      grad.addColorStop(0, 'rgba(255,51,102,0.35)')
+      grad.addColorStop(1, 'rgba(255,51,102,0)')
       ctx.fillStyle = grad
       ctx.fill()
       line(series.S, CSS.S, 2, 8)
@@ -168,9 +168,9 @@ export const Curves = memo(function Curves() {
         ctx.fill()
         const left = px > w * 0.6
         ctx.textAlign = left ? 'right' : 'left'
-        ctx.fillStyle = '#ffd5dd'
-        ctx.font = '600 12px ui-monospace, Consolas, monospace'
-        ctx.fillText(`Pico: día ${Math.round(peak.day)} · ${Math.round(peak.I)} infectados`, px + (left ? -12 : 12), py - 10)
+        ctx.fillStyle = '#ffe1e8'
+        ctx.font = `italic 500 15px ${FONT.serif}`
+        ctx.fillText(`Pico el día ${Math.round(peak.day)}: ${Math.round(peak.I)} infectados`, px + (left ? -12 : 12), py - 10)
       }
     }
     raf = requestAnimationFrame(draw)

@@ -20,11 +20,10 @@ export function ChallengePanel() {
   }
   return (
     <div className="challenge">
-      <p className="eyebrow">Reto</p>
       <h2>Eres el ministro de Salud</h2>
       <p className="mission">
         El hospital tiene <strong>{CAPACITY} camas</strong> para 1000 habitantes. Antes de que llegue el brote, decide.
-        <br />Ganas si la curva roja <strong>nunca</strong> cruza la línea amarilla de capacidad.
+        <br />Ganas si los infectados nunca superan la línea ámbar de capacidad.
       </p>
       <p className="step-title"><span>1</span> Elige tus medidas</p>
       <div className="slider">
@@ -73,9 +72,6 @@ export function ChallengeResult() {
           exit={{ opacity: 0 }}
           transition={{ type: 'spring', stiffness: 160, damping: 16 }}
         >
-          <motion.span className="result-icon" aria-hidden="true" initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 0.1 }}>
-            {r.passed ? '🛡' : '🚨'}
-          </motion.span>
           <h2>{r.passed ? '¡Sistema de salud a salvo!' : 'Hospitales desbordados'}</h2>
           <p>
             Máximo de infectados a la vez: <strong className="num"><AnimatedNumber value={r.peakI} format={int} /></strong> (capacidad {capacity})

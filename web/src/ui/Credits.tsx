@@ -17,8 +17,12 @@ export function Credits() {
       </button>
       <dialog ref={ref} className="sheet credits" aria-labelledby="credits-title" onClick={(e) => e.target === ref.current && ref.current.close()}>
         <h2 id="credits-title">Propagación de epidemias mediante el modelo SIR</h2>
-        <p>Universidad Autónoma Gabriel René Moreno · Facultad de Ciencias de la Computación y Telecomunicaciones</p>
-        <p>Grupo 31 · Ecuaciones Diferenciales · Área Matemáticas, categoría Intermedio · Docente: Ing. Seña Avendaño Eulogio</p>
+        <dl className="credits-meta">
+          <dt>Universidad</dt><dd>Universidad Autónoma Gabriel René Moreno, Facultad de Ciencias de la Computación y Telecomunicaciones</dd>
+          <dt>Materia</dt><dd>Ecuaciones Diferenciales, Grupo 31</dd>
+          <dt>Categoría</dt><dd>Área Matemáticas, nivel Intermedio</dd>
+          <dt>Docente</dt><dd>Ing. Seña Avendaño Eulogio</dd>
+        </dl>
         <ul>
           {TEAM.map(([n, c]) => (
             <li key={n}>

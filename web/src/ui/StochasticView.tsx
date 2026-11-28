@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { reference } from '../solver/compare'
 import { stochastic } from '../solver/stochastic'
-import { CSS } from '../stage/palette'
+import { CSS, FONT } from '../stage/palette'
 import { useSim } from '../store/sim'
 
 const RUNS = 20
@@ -41,9 +41,9 @@ export function StochasticView() {
       const X = (d: number) => PAD.l + (d / params.days) * (w - PAD.l - PAD.r)
       const Y = (v: number) => h - PAD.b - (v / peak) * (h - PAD.t - PAD.b)
       ctx.clearRect(0, 0, w, h)
-      ctx.font = '11px ui-monospace, Consolas, monospace'
-      ctx.fillStyle = 'rgba(180,195,225,0.65)'
-      ctx.strokeStyle = 'rgba(140,160,200,0.14)'
+      ctx.font = `11px ${FONT.num}`
+      ctx.fillStyle = 'rgba(150,160,175,0.8)'
+      ctx.strokeStyle = 'rgba(255,255,255,0.07)'
       ctx.textAlign = 'right'
       for (let k = 0; k <= 4; k++) {
         const v = (peak * k) / 4
@@ -58,7 +58,7 @@ export function StochasticView() {
       for (const r of data.runs) {
         ctx.beginPath()
         for (let n = 0; n < r.s.t.length; n++) ctx[n === 0 ? 'moveTo' : 'lineTo'](X(r.s.t[n]!), Y(r.s.I[n]!))
-        ctx.strokeStyle = r.extinct ? 'rgba(255,200,80,0.9)' : 'rgba(255,59,92,0.4)'
+        ctx.strokeStyle = r.extinct ? 'rgba(255,180,61,0.9)' : 'rgba(255,51,102,0.4)'
         ctx.lineWidth = r.extinct ? 2 : 1.2
         ctx.stroke()
       }
@@ -87,7 +87,7 @@ export function StochasticView() {
         <strong>Modo estocástico</strong>
         <span><i className="sw" style={{ background: '#fff' }} /> Modelo determinista (RK4)</span>
         <span><i className="sw" style={{ background: CSS.I }} /> {RUNS} corridas al azar</span>
-        <span><i className="sw" style={{ background: '#ffc850' }} /> Extinción temprana: {extinct} de {RUNS}</span>
+        <span><i className="sw" style={{ background: CSS.warn }} /> Extinción temprana: {extinct} de {RUNS}</span>
         <button type="button" className="ghost tab" onClick={() => setBatch((b) => b + 1)}>
           Nuevas corridas
         </button>

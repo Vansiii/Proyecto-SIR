@@ -22,6 +22,7 @@ const byId = new Map(SCENARIOS.map((s) => [s.id, s]))
 
 function Slider(props: {
   id: string
+  sym: string
   label: string
   value: number
   min: number
@@ -31,11 +32,12 @@ function Slider(props: {
   caption: string
   onChange: (v: number) => void
 }) {
-  const { id, label, value, min, max, step, fmt, caption, onChange } = props
+  const { id, sym, label, value, min, max, step, fmt, caption, onChange } = props
   return (
     <div className="slider">
       <label htmlFor={id}>
-        <span>{label}</span>
+        <span className="slider-sym" aria-hidden="true">{sym}</span>
+        <span className="slider-name">{label}</span>
         <AnimatedNumber value={value} format={fmt} />
       </label>
       <input
@@ -64,7 +66,8 @@ export function ModelControls() {
         <legend>La enfermedad</legend>
         <Slider
           id="beta"
-          label="β · contagio"
+          sym="β"
+          label="Contagio"
           value={model.beta}
           min={0.05}
           max={0.8}
@@ -75,7 +78,8 @@ export function ModelControls() {
         />
         <Slider
           id="gamma"
-          label="γ · recuperación"
+          sym="γ"
+          label="Recuperación"
           value={model.gamma}
           min={0.05}
           max={0.5}
@@ -89,6 +93,7 @@ export function ModelControls() {
         <legend>La prevención</legend>
         <Slider
           id="vax"
+          sym="p"
           label="Vacunados al inicio"
           value={model.p}
           min={0}
@@ -101,7 +106,7 @@ export function ModelControls() {
       </fieldset>
 
       <div className="scenarios">
-        <p className="group-title">Escenarios listos · toca uno</p>
+        <h3 className="group-title">Escenarios del informe</h3>
         {GROUPS.map((g) => (
           <div key={g.title} className="chips" role="group" aria-label={g.title}>
             <span className="chips-title">{g.title}</span>
@@ -128,7 +133,7 @@ export function ModelControls() {
 
       <details className="advanced">
         <summary>
-          Método numérico <span className="muted">· {model.method === 'rk4' ? 'Runge-Kutta 4' : 'Euler'}, h = {f2(model.h)}</span>
+          Método numérico <span className="muted">{model.method === 'rk4' ? 'Runge-Kutta 4' : 'Euler'} con h = {f2(model.h)}</span>
         </summary>
         <div className="advanced-body">
           <div className="method">
@@ -147,7 +152,8 @@ export function ModelControls() {
           </div>
           <Slider
             id="h"
-            label="Paso h (días)"
+            sym="h"
+            label="Paso en días"
             value={model.h}
             min={0.05}
             max={2}

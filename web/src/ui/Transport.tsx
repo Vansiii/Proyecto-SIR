@@ -117,7 +117,7 @@ export function Transport({ interactive }: { interactive: boolean }) {
             Día <span ref={dayOut} className="num">0</span>
             <span className="muted"> / {params.days}</span>
           </span>
-          {interactive && <span className="kbd-hint">Arrastra para viajar en el tiempo · ← →</span>}
+          {interactive && <span className="kbd-hint">Arrastra para viajar en el tiempo, o usa <kbd>←</kbd> <kbd>→</kbd></span>}
         </div>
         <div className="scrub">
           <input

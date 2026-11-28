@@ -30,7 +30,7 @@ export function Help({ autoOpen }: { autoOpen: boolean }) {
   return (
     <>
       <button type="button" className="ghost help-btn" onClick={open}>
-        <span aria-hidden="true">?</span> Cómo se lee
+Cómo se lee
       </button>
       <dialog ref={ref} className="sheet help" aria-labelledby="help-title" onClick={(e) => e.target === ref.current && ref.current.close()}
         onClose={() => resume.current && useSim.getState().play()}
@@ -53,7 +53,7 @@ export function Help({ autoOpen }: { autoOpen: boolean }) {
             <b>Mira ℛₑ:</b> cuántas personas contagia cada infectado. Si es mayor que 1 el brote crece; si es menor, se apaga.
           </li>
           <li>
-            <b>Viaja en el tiempo</b> arrastrando la línea de tiempo bajo los puntos. Teclado: <kbd>Espacio</kbd> reproduce o pausa, <kbd>←</kbd> <kbd>→</kbd> mueven un día, <kbd>R</kbd> reinicia.
+            <b>Viaja en el tiempo</b> arrastrando la línea de tiempo bajo la muestra. El dial que la rodea dibuja los infectados de cada día. Teclado: <kbd>Espacio</kbd> reproduce o pausa, <kbd>←</kbd> <kbd>→</kbd> mueven un día, <kbd>R</kbd> reinicia.
           </li>
           <li>
             <b>¿Te animas?</b> En <em>Reto</em> eres el ministro de Salud: evita que los hospitales se desborden.
